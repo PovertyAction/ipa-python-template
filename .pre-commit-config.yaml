@@ -1,49 +1,15 @@
+# Checks for the template repository itself. The generated project's checks
+# (ruff, panache, codespell, ...) run in CI on a rendered copy of the template,
+# because those tools cannot read the .jinja files in template/.
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-yaml
-        stages: [pre-commit]
-      - id: check-json
-        stages: [pre-commit]
-        exclude: ^\.devcontainer/devcontainer\.json$
-      - id: check-toml
-        stages: [pre-commit]
+        exclude: ^template/
       - id: check-merge-conflict
-        stages: [pre-commit]
-
-  - repo: https://github.com/abravalheri/validate-pyproject
-    rev: v0.27
-    hooks:
-      - id: validate-pyproject
-
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
-    hooks:
-      - id: codespell
-
-  - repo: https://github.com/jolars/panache-pre-commit
-    rev: v3.20.0
-    hooks:
-      - id: panache-format
-      - id: panache-lint
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1
     hooks:
       - id: zizmor
-
-  - repo: https://github.com/fastai/nbdev
-    rev: 3.3.38
-    hooks:
-      - id: nbdev-clean
-
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
-    hooks:
-      - id: ruff-check
-        args: [--fix, --exit-non-zero-on-fix]
-        types_or: [python, pyi, jupyter]
-        require_serial: true
-      - id: ruff-format
-        types_or: [python, pyi, jupyter]

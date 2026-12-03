@@ -1,0 +1,58 @@
+name: Template CI
+
+# Render the template into a fresh project, then run that project's own checks.
+# This catches template mistakes (bad Jinja, broken files) before users see them.
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  render-and-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python_version: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # copier reads git history and tags
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+      - name: Set git identity for test commits
+        run: |
+          git config --global user.name "template-ci"
+          git config --global user.email "template-ci@users.noreply.github.com"
+      - name: Render template
+        env:
+          PYTHON_VERSION: ${{ matrix.python_version }}
+        # Use an absolute template path: copier saves it in .copier-answers.yml,
+        # and a relative "." would make the update step look inside the project.
+        run: |
+          uvx copier copy --defaults --vcs-ref HEAD \
+            -d project_name="Test Project" -d python_version="$PYTHON_VERSION" \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/out"
+      - name: Check no template syntax leaked into the output
+        working-directory: ${{ runner.temp }}/out
+        run: |
+          ! grep -rn --exclude=Justfile --exclude-dir=.github '{{\|{%' . || { echo "Unrendered Jinja found"; exit 1; }
+          ! find . -name '*.jinja' | grep . || { echo ".jinja file left in output"; exit 1; }
+          test -d src/test_project
+      - name: Run the generated project's checks
+        working-directory: ${{ runner.temp }}/out
+        run: |
+          git init -q && git add -A && git commit -qm "Initial commit"
+          uv sync
+          uv run pre-commit run --all-files
+          uv run pytest
+      - name: Run a template update on the generated project
+        working-directory: ${{ runner.temp }}/out
+        run: |
+          git add -A && git commit -qm "Add lock file"
+          uvx copier update --defaults --vcs-ref HEAD
+          test -z "$(git status --porcelain)"

@@ -1,115 +1,362 @@
-# Python project template
+# IPA Python project template
 
-Template repository for a python project.
+This template sets up a new Python project with IPA's recommended tools, folder
+layout and quality checks already in place. When the template improves later,
+you can pull those improvements into your project with one command.
 
-## Project layout
+**Contents**
 
-```text
-├── src/project_name/   # Python package code (rename to your project)
-├── tests/              # pytest test suite
-├── docs/               # Quarto documentation site
-├── Justfile            # common command line tasks (run `just` to list them)
-├── pyproject.toml      # project metadata, dependencies, and tool config
-├── panache.toml        # markdown/Quarto formatter and linter config
-└── uv.lock             # locked dependency versions for reproducible builds
-```
+- [Before you start (one-time setup)](#before-you-start-one-time-setup)
+- [Create a new project](#create-a-new-project)
+- [Get template updates later](#get-template-updates-later)
+- [If an update shows a conflict](#if-an-update-shows-a-conflict)
+- [Already have a project made from the old GitHub
+  template?](#already-have-a-project-made-from-the-old-github-template)
+- [Glossary](#glossary)
+- [For template maintainers](#for-template-maintainers)
 
-After creating a project from this template, rename the package: change
-`name = "project-name"` in `pyproject.toml`, rename the `src/project_name/` directory to
-match (dashes become underscores), then run `uv lock` and `uv sync`.
+## Before you start (one-time setup)
 
-## Development set up
+You need four free tools. Install them once per computer.
 
-Development relies on the following software
+  | Tool                                  | What it does                                         |
+  | -----------------------------------   | ---------------------------------------------------- |
+  | [uv](https://docs.astral.sh/uv/)      | Installs Python and runs the template tool (copier)  |
+  | [just](https://just.systems/)         | Runs project shortcuts such as `just get-started`    |
+  | [git](https://git-scm.com/)           | Saves versions of your work and applies updates      |
+  | [GitHub CLI](https://cli.github.com/) | Puts your project on GitHub (optional but helpful)   |
 
-- `winget` (Windows) or `homebrew` (MacOS/Linux) or `snap` (Linux) for package
-  management and installation
-- `git` for source control management
-- `just` for running common command line patterns
-- `uv` for installing Python and managing virtual environments
+1. Open a terminal:
+   - **Windows:** press the Windows key, type `PowerShell`, and press Enter.
+   - **Mac:** press Cmd+Space, type `Terminal`, and press Enter.
 
-This repository uses a `Justfile` for collecting common command line actions that we run
-to set up the computing environment and build the assets of the project. Note that you
-should also have Git installed
+2. Copy and paste the line for your computer, then press Enter:
 
-To get started, make sure you have `Just` installed on your computer by running the
-following from the command line:
+   | Computer | Command                                                       |
+   | -------- | ------------------------------------------------------------- |
+   | Windows  | `winget install astral-sh.uv Casey.Just Git.Git GitHub.cli`   |
+   | Mac      | `brew install uv just git gh`                                 |
 
-  | Platform  | Commands                                                                 |
-  | --------- | ------------------------------------------------------------------------ |
-  | Windows   | `winget install Git.Git Casey.Just astral-sh.uv GitHub.cli Posit.Quarto` |
-  | Mac/Linux | `brew install just uv gh`                                                |
+3. **Close the terminal and open a new one.** New tools only work in a fresh
+   terminal.
 
-This will make sure that you have the latest version of `Just`, as well as
-[uv](https://docs.astral.sh/uv/) (installer for Python) and
-[Quarto](https://quarto.org/docs/guide/) (for writing and compiling scientific and
-technical documents).
+4. Check that everything installed. Each command should print a version number:
 
-- We use `Just` in order to make it easier for all IPA users to be productive with data
-  and technology systems. The goal of using a `Justfile` is to help make the end goal of
-  the user easier to achieve without needing to know or remember all of the technical
-  details of how we get to that goal.
-- We use `uv` to help ease use of Python. `uv` provides a global system for creating and
-  building computing environments for Python.
-- We use Quarto to allow users to focus on writing and data analytics. Writing in
-  markdown, jupyter notebooks, python scripts, R scripts, etc. makes it easier to
-  review, update, and deploy technical documentation.
-- We also recommend using in Integrated Development Environment (IDE). Preferred options
-  are `VS Code` or `Positron`.
+   ```bash
+   uv --version
+   just --version
+   git --version
+   ```
 
-  | Platform | Commands                                    |
-  | -------- | ------------------------------------------- |
-  | Windows  | `winget install Microsoft.VisualStudioCode` |
-  | Mac      | `brew install --cask visual-studio-code`    |
-  | Linux    | `sudo snap install code --classic`          |
+5. If you have never used git on this computer, tell it who you are (use your
+   own name and IPA email):
 
-  | Platform | Commands                        |
-  | -------- | ------------------------------- |
-  | Windows  | `winget install Posit.Positron` |
-  | Mac      | `brew install --cask positron`  |
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@poverty-action.org"
+   ```
 
-As a shortcut, if you already have `Just` installed, you can run the following to
-install required software and build a python virtual environment:
+## Create a new project
+
+1. In the terminal, go to the folder where you keep your projects. For example:
+
+   ```bash
+   cd ~/Documents
+   ```
+
+2. Create the project. Replace `my-project` with the folder name you want (use
+   lowercase letters and dashes, no spaces):
+
+   ```bash
+   uvx copier copy gh:PovertyAction/ipa-python-template my-project
+   ```
+
+3. Answer the questions. Press Enter to accept the suggested answer shown in
+   grey.
+
+   | Question         | What to enter                                           | Example                       |
+   | ---------------- | ------------------------------------------------------  | ---------------------------   |
+   | `project_name`   | Your project's name in plain words                      | `Kenya Cash Transfer Study`   |
+   | `project_slug`   | Press Enter to accept the suggestion                    | `kenya-cash-transfer-study`   |
+   | `package_name`   | Press Enter to accept the suggestion                    | `kenya_cash_transfer_study`   |
+   | `description`    | One sentence about the project (you can leave it blank) | `Analysis of the 2026 survey` |
+   | `python_version` | Use the arrow keys to pick, or press Enter for `3.12`   | `3.12`                        |
+
+   You should see a list of green `create` lines, one per file.
+
+4. Go into the new folder and turn on git for it:
+
+   ```bash
+   cd my-project
+   git init
+   ```
+
+5. Set up the project. This installs Python and all packages, which can take a
+   few minutes the first time:
+
+   ```bash
+   just get-started
+   ```
+
+6. Save the first version of the project:
+
+   ```bash
+   git add -A
+   git commit -m "Create project from IPA Python template"
+   ```
+
+   Do not skip this step. Template updates only work in a project that git
+   tracks.
+
+   The first commit runs the project's quality checks, which takes a minute. If
+   a check fixes a file and the commit stops, run the same two commands again.
+
+7. Optional: put the project on GitHub. The first time, run `gh auth login` and
+   follow the prompts. Then run the line below. Replace `my-project` with your
+   folder name, and ask your team which GitHub organization to use:
+
+   ```bash
+   gh repo create PovertyAction/my-project --private --source . --push
+   ```
+
+Your project is ready. Open the folder in VS Code or Positron and see the
+project's own `README.md` for day-to-day commands.
+
+## Get template updates later
+
+When the template changes (for example, a security fix or a new check), bring
+the change into your project like this. Doing it every month or two is plenty.
+
+1. Open a terminal in your project folder.
+
+2. Save your current work. Updates only run when everything is saved:
+
+   ```bash
+   git add -A
+   git commit -m "Save work before template update"
+   ```
+
+   If git says `nothing to commit`, that is fine. Your work is already saved.
+
+3. Run the update:
+
+   ```bash
+   just update-template
+   ```
+
+   You will see a list of changed files, for example:
+
+   ```text
+    M .copier-answers.yml
+    M .pre-commit-config.yaml
+   ```
+
+   `M` means the file changed. `.copier-answers.yml` changes on every update. It
+   records which template version you now have.
+
+   You may see `Make sure Git >= 2.24 is installed to improve updates.` You can
+   ignore it.
+
+4. Look at the changes. In VS Code, open the **Source Control** panel (the
+   branch icon on the left) and click each file to see what changed.
+
+5. If any file in the list starts with `UU`, it has a conflict. Go to [If an
+   update shows a conflict](#if-an-update-shows-a-conflict) before continuing.
+
+6. Save the update:
+
+   ```bash
+   git add -A
+   git commit -m "Update from IPA Python template"
+   ```
+
+If `just update-template` says `You have unsaved changes`, go back to step 2.
+
+## If an update shows a conflict
+
+A conflict means you and the template both changed the same lines of a file, so
+the update needs you to choose which version to keep. Nothing is lost. Both
+versions are in the file.
+
+1. Open the file in VS Code. The conflict looks like this:
+
+   ```text
+   <<<<<<< before updating
+   Your version of the lines
+   =======
+   The template's new version of the lines
+   >>>>>>> after updating
+   ```
+
+2. Above the conflict, VS Code shows clickable options:
+   - **Accept Current Change** keeps *your* version.
+   - **Accept Incoming Change** keeps *the template's* version.
+   - **Accept Both Changes** keeps both. Then edit the result by hand.
+
+   If you are unsure, keep your own version (**Accept Current Change**), finish
+   the update, and ask a colleague later.
+
+3. Repeat for every conflict. To check that none remain, search the project for
+   `<<<<<<<` (press Ctrl+Shift+F, or Cmd+Shift+F on a Mac). No results means you
+   are done.
+
+4. Save the update:
+
+   ```bash
+   git add -A
+   git commit -m "Update from IPA Python template"
+   ```
+
+**To undo the whole update** and go back to how things were before you ran it:
 
 ```bash
-just get-started
+git reset --hard HEAD
+git clean -fd
 ```
 
-Note: you may need to restart your terminal after running the command above to activate
-the installed software.
+> **Warning:** these two commands permanently delete every change since your
+> last commit, including new files. This is safe right after
+> `just update-template`, because the update only starts once all your work is
+> saved. Do not run them if you have made other changes since.
 
-After the required software is installed, you can activate the Python virtual
-environment:
+## Already have a project made from the old GitHub template?
 
-  | Shell      | Commands                                |
-  | ---------- | --------------------------------------- |
-  | Bash       | `.venv/Scripts/activate`                |
-  | Powershell | `.venv/Scripts/activate.ps1`            |
-  | Nushell    | `overlay use .venv/Scripts/activate.nu` |
+Projects created with GitHub's green **Use this template** button are not linked
+to the template yet. Link one once, and from then on `just update-template`
+works.
 
-## Common tasks
+1. Open a terminal in your project folder and save your work:
 
-Run `just` with no arguments to list all available recipes. The most common ones:
+   ```bash
+   git add -A
+   git commit -m "Save work before linking to template"
+   ```
 
-  | Command             | What it does                                            |
-  | ------------------- | ------------------------------------------------------- |
-  | `just venv`         | Create/update the virtual environment and install hooks |
-  | `just test`         | Run the test suite with pytest                          |
-  | `just test-cov`     | Run tests with a coverage report                        |
-  | `just fmt-all`      | Format python (ruff) and markdown/Quarto (panache)      |
-  | `just lint-py`      | Lint python code with ruff                              |
-  | `just lint-md`      | Lint markdown/Quarto files with panache                 |
-  | `just check-all`    | Run every check: lint, format check, tests, hooks       |
-  | `just preview-docs` | Preview the Quarto docs site locally                    |
-  | `just update-reqs`  | Upgrade locked dependencies and pre-commit hooks        |
+2. Find your package folder name: it is the folder inside `src/` (for example,
+   `src/kenya_survey`). If your project has no `src/` folder, accept the
+   suggested answer.
 
-## Code quality tooling
+3. Run this command. The `.` at the end means "this folder":
 
-- **[ruff](https://docs.astral.sh/ruff/)** lints and formats python code.
-- **[panache](https://panache.bz/)** lints and formats markdown and Quarto files
-  (configured in `panache.toml`).
-- **[pre-commit](https://pre-commit.com/)** runs these checks automatically on every
-  commit (installed by `just venv`).
-- **[pytest](https://docs.pytest.org/)** runs the test suite in `tests/`.
+   ```bash
+   uvx copier copy --overwrite gh:PovertyAction/ipa-python-template .
+   ```
 
-All checks also run in CI on pull requests to `main`.
+   Answer the questions as in [Create a new project](#create-a-new-project). For
+   `package_name`, type the folder name from step 2.
+
+4. Prepare the changes for review. This hides differences in invisible
+   line-ending characters, so you only see real changes:
+
+   ```bash
+   git add --renormalize .
+   git add -A
+   ```
+
+5. Copier replaced the template's files with their newest versions. That may
+   undo changes you made, for example to the packages listed in `pyproject.toml`
+   or to `README.md`. Open the VS Code **Source Control** panel (the branch icon
+   on the left) and click each file under **Staged Changes** to compare old and
+   new:
+   - Where the new version is fine, leave it.
+   - Where you want your old version back, right-click the file and choose
+     **Unstage Changes**. Then right-click it again under **Changes** and choose
+     **Discard Changes**.
+   - The template adds example files, `src/<package_name>/example.py` and
+     `tests/test_example.py`. Delete them if you do not want them.
+
+6. Check that the project still works, then save:
+
+   ```bash
+   just venv
+   just test
+   git add -A
+   git commit -m "Link project to IPA Python template"
+   ```
+
+## Glossary
+
+- **Template:** a starting set of files for new projects. This repository is
+  one.
+- **copier:** the tool that creates a project from the template and later
+  applies template updates. You run it through `uvx`, so you never install it
+  yourself.
+- **`.copier-answers.yml`:** a small file in your project that records your
+  answers and which template version you have. Do not edit or delete it.
+- **Commit:** a saved snapshot of your project in git. You can always go back to
+  one.
+- **Conflict:** the template and you changed the same lines. You pick which
+  version to keep.
+- **`just` recipe:** a named shortcut, such as `just test`. Run `just` on its
+  own to list all of them.
+
+## For template maintainers
+
+This section is for people who change the template itself.
+
+### How the repository is organized
+
+```text
+├── copier.yml          # the questions copier asks, and copier settings
+├── template/           # every file a new project gets
+│   ├── pyproject.toml.jinja
+│   ├── src/{{ package_name }}/
+│   └── ...
+└── .github/workflows/template-ci.yml   # renders the template and tests the result
+```
+
+- Files ending in `.jinja` are filled in with the user's answers. For example,
+  `{{ project_name }}` becomes `Kenya Cash Transfer Study`, and copier removes
+  the `.jinja` suffix. All other files are copied as they are.
+- Use `.jinja` only where a file needs an answer. Files like the `Justfile` and
+  GitHub workflows use `{{ }}` for their own purposes and must stay plain.
+- To add a question, add it to `copier.yml` and use it in a `.jinja` file.
+  Existing projects get asked the new question on their next update.
+
+### Test a change locally
+
+Commit your change first, because copier reads the committed template. Then
+render a throwaway project and run its checks:
+
+```bash
+uvx copier copy --defaults --vcs-ref HEAD -d project_name="Test Project" "$PWD" ../test-project
+cd ../test-project
+git init -q && git add -A && git commit -qm init
+just get-started
+just check-all
+```
+
+Use `"$PWD"` (the full path to this folder), not `.`. Copier saves the path in
+`.copier-answers.yml`, and with `.` a later update would look for the template
+inside the test project.
+
+To test the update path, render from an older commit
+(`--vcs-ref <older-commit>`), commit the result, then run
+`uvx copier update --defaults --vcs-ref HEAD` inside it.
+
+### Release a new template version
+
+`just update-template` pulls the newest **tag**, not the newest commit. After
+merging changes to `main`, tag a release so projects receive it:
+
+```bash
+git switch main && git pull
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+Use [semantic versioning](https://semver.org/): raise the first number for
+changes that need manual work in projects, the second for new features, and the
+third for fixes.
+
+### Why copier
+
+We compared ways to keep projects in sync with their template. The deciding
+question was how an existing project pulls in later template changes.
+
+  | Option                         | Can existing projects pull updates? | Notes                                                                                            |
+  | ----------------------------   | ----------------------------------- | --------------------------------------------------------------------------------------           |
+  | GitHub "Use this template"     | No                                  | One-time copy with no link back to the template                                                  |
+  | cookiecutter                   | No                                  | Creates projects only                                                                            |
+  | cruft (on top of cookiecutter) | Yes                                 | Applies template diffs as patches; weaker conflict handling; needs `{{cookiecutter.x}}/` folders |
+  | **copier**                     | **Yes, built in**                   | 3-way merge with inline conflicts, records answers, works for any language, runs with `uvx`      |
