@@ -1,0 +1,2 @@
+# Keep LF line endings on every OS (see template/.gitattributes).
+* text=auto eol=lf

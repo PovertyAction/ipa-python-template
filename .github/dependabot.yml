@@ -1,0 +1,19 @@
+# docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Keeps GitHub Actions pinned in this repo and in the template up to date.
+# Python dependencies are updated inside each generated project (see
+# template/.github/dependabot.yml).
+
+# All ecosystems use a 7-day cooldown so a compromised upstream release is
+# likely caught before Dependabot proposes it here (zizmor: dependabot-cooldown).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+      - "/template"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(actions)"
+    cooldown:
+      default-days: 7

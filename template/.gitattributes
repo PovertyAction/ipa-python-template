@@ -1,0 +1,3 @@
+# Keep LF line endings on every OS. Template updates (just update-template)
+# compare files line by line, and mixed CRLF/LF endings make every line conflict.
+* text=auto eol=lf

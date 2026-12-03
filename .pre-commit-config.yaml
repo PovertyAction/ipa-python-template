@@ -1,0 +1,15 @@
+# Checks for the template repository itself. The generated project's checks
+# (ruff, panache, codespell, ...) run in CI on a rendered copy of the template,
+# because those tools cannot read the .jinja files in template/.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        exclude: ^template/
+      - id: check-merge-conflict
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor

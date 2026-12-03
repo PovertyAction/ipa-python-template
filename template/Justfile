@@ -68,10 +68,10 @@ update-template:
 [group("setup")]
 [windows]
 update-template:
-    if (git status --porcelain) { Write-Host "You have unsaved changes. Save (commit) your work first, then try again:`n    git add -A`n    git commit -m `"Save work before template update`""; exit 1 }
-    uvx copier update --defaults
-    Write-Host "`nFiles changed by the template update:"; git status --short
-    Write-Host "`nNext: review the changes, fix any conflicts (search for '<<<<<<<'), then run:`n    git add -A`n    git commit -m `"Update from IPA Python template`""
+    @if (git status --porcelain) { Write-Host "You have unsaved changes. Save (commit) your work first, then try again:`n    git add -A`n    git commit -m `"Save work before template update`""; exit 1 }
+    @uvx copier update --defaults
+    @Write-Host "`nFiles changed by the template update:"; git status --short
+    @Write-Host "`nNext: review the changes, fix any conflicts (search for '<<<<<<<'), then run:`n    git add -A`n    git commit -m `"Update from IPA Python template`""
 
 # Remove the virtual environment
 [group("setup")]
