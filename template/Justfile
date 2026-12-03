@@ -43,6 +43,36 @@ update-reqs:
     uv sync
     uv run pre-commit autoupdate
 
+# Pull the latest changes from the IPA Python template
+[group("setup")]
+[unix]
+update-template:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "You have unsaved changes. Save (commit) your work first, then try again:"
+        echo '    git add -A'
+        echo '    git commit -m "Save work before template update"'
+        exit 1
+    fi
+    uvx copier update --defaults
+    echo ""
+    echo "Files changed by the template update:"
+    git status --short
+    echo ""
+    echo "Next: review the changes, fix any conflicts (search for '<<<<<<<'), then run:"
+    echo '    git add -A'
+    echo '    git commit -m "Update from IPA Python template"'
+
+# Pull the latest changes from the IPA Python template
+[group("setup")]
+[windows]
+update-template:
+    if (git status --porcelain) { Write-Host "You have unsaved changes. Save (commit) your work first, then try again:`n    git add -A`n    git commit -m `"Save work before template update`""; exit 1 }
+    uvx copier update --defaults
+    Write-Host "`nFiles changed by the template update:"; git status --short
+    Write-Host "`nNext: review the changes, fix any conflicts (search for '<<<<<<<'), then run:`n    git add -A`n    git commit -m `"Update from IPA Python template`""
+
 # Remove the virtual environment
 [group("setup")]
 [unix]
@@ -123,7 +153,7 @@ test *args:
 # Run the test suite with coverage
 [group("check")]
 test-cov:
-    uv run pytest --cov=project_name --cov-report=term-missing
+    uv run pytest --cov=src --cov-report=term-missing
 
 # Format everything
 [group("check")]

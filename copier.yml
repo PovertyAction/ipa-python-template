@@ -1,0 +1,41 @@
+# Settings for copier, the tool that creates projects from this template and
+# updates them later. See the "For template maintainers" section of README.md.
+_min_copier_version: "9.4"
+_subdirectory: template
+_answers_file: .copier-answers.yml
+
+project_name:
+  type: str
+  help: "Project name, in plain words (for example: Kenya Cash Transfer Study)"
+  validator: "{% if not project_name.strip() %}Please enter a project name.{% endif %}"
+
+project_slug:
+  type: str
+  help: "Short name used for the Python package metadata (lowercase, dashes allowed)"
+  default: "{{ project_name.strip() | lower | replace(' ', '-') }}"
+  validator: >-
+    {% if not (project_slug | regex_search('^[a-z][a-z0-9-]*$')) %}
+    Use only lowercase letters, numbers and dashes, starting with a letter.
+    {% endif %}
+
+package_name:
+  type: str
+  help: "Name of the folder for your Python code under src/ (lowercase, underscores allowed)"
+  default: "{{ project_slug | replace('-', '_') }}"
+  validator: >-
+    {% if not (package_name | regex_search('^[a-z][a-z0-9_]*$')) %}
+    Use only lowercase letters, numbers and underscores, starting with a letter.
+    {% endif %}
+
+description:
+  type: str
+  help: "One sentence describing the project (you can change this later)"
+  default: ""
+
+python_version:
+  type: str
+  help: "Python version"
+  choices:
+    - "3.12"
+    - "3.13"
+  default: "3.12"

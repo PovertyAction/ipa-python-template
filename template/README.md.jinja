@@ -1,22 +1,20 @@
-# Python project template
+# {{ project_name }}
 
-Template repository for a python project.
+This project was created from the
+[IPA Python template](https://github.com/PovertyAction/ipa-python-template).
 
 ## Project layout
 
 ```text
-├── src/project_name/   # Python package code (rename to your project)
+├── src/{{ package_name }}/   # Python package code
 ├── tests/              # pytest test suite
 ├── docs/               # Quarto documentation site
 ├── Justfile            # common command line tasks (run `just` to list them)
 ├── pyproject.toml      # project metadata, dependencies, and tool config
 ├── panache.toml        # markdown/Quarto formatter and linter config
-└── uv.lock             # locked dependency versions for reproducible builds
+├── uv.lock             # locked dependency versions for reproducible builds
+└── .copier-answers.yml # links this project to the template (do not edit or delete)
 ```
-
-After creating a project from this template, rename the package: change
-`name = "project-name"` in `pyproject.toml`, rename the `src/project_name/` directory to
-match (dashes become underscores), then run `uv lock` and `uv sync`.
 
 ## Development set up
 
@@ -102,6 +100,7 @@ Run `just` with no arguments to list all available recipes. The most common ones
   | `just check-all`    | Run every check: lint, format check, tests, hooks       |
   | `just preview-docs` | Preview the Quarto docs site locally                    |
   | `just update-reqs`  | Upgrade locked dependencies and pre-commit hooks        |
+  | `just update-template` | Pull the latest changes from the IPA Python template |
 
 ## Code quality tooling
 
@@ -113,3 +112,16 @@ Run `just` with no arguments to list all available recipes. The most common ones
 - **[pytest](https://docs.pytest.org/)** runs the test suite in `tests/`.
 
 All checks also run in CI on pull requests to `main`.
+
+## Keeping up to date with the IPA template
+
+The IPA Python template improves over time (security fixes, new checks, tool updates).
+To bring those improvements into this project:
+
+1. Save your work: `git add -A` then `git commit -m "Save work"`.
+2. Run `just update-template`.
+3. Review the changed files it lists, then commit them.
+
+If the update reports a conflict, or you are not sure what to do, follow the
+step-by-step guide in the
+[template's README](https://github.com/PovertyAction/ipa-python-template#get-template-updates-later).
