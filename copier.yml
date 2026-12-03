@@ -12,10 +12,10 @@ project_name:
 project_slug:
   type: str
   help: "Short name used for the Python package metadata (lowercase, dashes allowed)"
-  default: "{{ project_name.strip() | lower | replace(' ', '-') }}"
+  default: "{{ project_name | lower | regex_replace('[^a-z0-9]+', '-') | regex_replace('^-+|-+$', '') }}"
   validator: >-
-    {% if not (project_slug | regex_search('^[a-z][a-z0-9-]*$')) %}
-    Use only lowercase letters, numbers and dashes, starting with a letter.
+    {% if not (project_slug | regex_search('^[a-z]([a-z0-9-]*[a-z0-9])?$')) %}
+    Use only lowercase letters, numbers and dashes. Start with a letter and end with a letter or number.
     {% endif %}
 
 package_name:
@@ -25,6 +25,8 @@ package_name:
   validator: >-
     {% if not (package_name | regex_search('^[a-z][a-z0-9_]*$')) %}
     Use only lowercase letters, numbers and underscores, starting with a letter.
+    {% elif package_name in ['and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield'] %}
+    "{{ package_name }}" is a reserved word in Python. Please choose another name.
     {% endif %}
 
 description:

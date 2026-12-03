@@ -319,12 +319,16 @@ Commit your change first, because copier reads the committed template. Then
 render a throwaway project and run its checks:
 
 ```bash
-uvx copier copy --defaults --vcs-ref HEAD -d project_name="Test Project" . ../test-project
+uvx copier copy --defaults --vcs-ref HEAD -d project_name="Test Project" "$PWD" ../test-project
 cd ../test-project
 git init -q && git add -A && git commit -qm init
 just get-started
 just check-all
 ```
+
+Use `"$PWD"` (the full path to this folder), not `.`. Copier saves the path in
+`.copier-answers.yml`, and with `.` a later update would look for the template
+inside the test project.
 
 To test the update path, render from an older commit
 (`--vcs-ref <older-commit>`), commit the result, then run

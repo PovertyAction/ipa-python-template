@@ -1,5 +1,5 @@
 ---
-title: "{{ project_name }}"
+title: {{ project_name | to_json(ensure_ascii=False) }}
 ---
 
 Project documentation. Edit `docs/index.qmd` and run `just preview-docs` to see changes
