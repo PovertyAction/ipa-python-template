@@ -12,7 +12,7 @@ template](https://github.com/PovertyAction/ipa-python-template).
 ├── Justfile            # common command line tasks (run `just` to list them)
 ├── pyproject.toml      # project metadata, dependencies, and tool config
 ├── panache.toml        # markdown/Quarto formatter and linter config
-├── uv.lock             # locked dependency versions for reproducible builds
+├── uv.lock             # locked dependency versions (created by `just get-started`; commit it)
 └── .copier-answers.yml # links this project to the template (do not edit or delete)
 ```
 
@@ -33,10 +33,11 @@ should also have Git installed
 To get started, make sure you have `Just` installed on your computer by running the
 following from the command line:
 
-  | Platform  | Commands                                                                 |
-  | --------- | ------------------------------------------------------------------------ |
-  | Windows   | `winget install Git.Git Casey.Just astral-sh.uv GitHub.cli Posit.Quarto` |
-  | Mac/Linux | `brew install just uv gh`                                                |
+  | Platform | Commands                                                                                   |
+  | -------- | ------------------------------------------------------------------------------------------ |
+  | Windows  | `winget install Git.Git Casey.Just astral-sh.uv GitHub.cli Posit.Quarto`                   |
+  | Mac      | `brew install just uv gh`, then `brew install --cask quarto`                               |
+  | Linux    | `brew install just uv gh`, then install Quarto from <https://quarto.org/docs/get-started/> |
 
 This will make sure that you have the latest version of `Just`, as well as
 [uv](https://docs.astral.sh/uv/) (installer for Python) and
@@ -79,11 +80,11 @@ the installed software.
 After the required software is installed, you can activate the Python virtual
 environment:
 
-  | Shell      | Commands                                |
-  | ---------- | --------------------------------------- |
-  | Bash       | `.venv/Scripts/activate`                |
-  | Powershell | `.venv/Scripts/activate.ps1`            |
-  | Nushell    | `overlay use .venv/Scripts/activate.nu` |
+  | Shell      | Mac/Linux                           | Windows                                 |
+  | ---------- | ----------------------------------- | --------------------------------------- |
+  | Bash       | `source .venv/bin/activate`         | `source .venv/Scripts/activate`         |
+  | PowerShell | `.venv/bin/activate.ps1`            | `.venv/Scripts/activate.ps1`            |
+  | Nushell    | `overlay use .venv/bin/activate.nu` | `overlay use .venv/Scripts/activate.nu` |
 
 ## Common tasks
 
