@@ -33,6 +33,11 @@ repos:
     hooks:
       - id: zizmor
 
+  - repo: https://github.com/fastai/nbdev
+    rev: 3.3.38
+    hooks:
+      - id: nbdev-clean
+
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
