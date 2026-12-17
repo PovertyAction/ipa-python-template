@@ -28,10 +28,13 @@ repos:
       - id: markdownlint-cli2
         exclude: ^\.claude/
 
-  - repo: https://github.com/fastai/nbdev
-    rev: 3.3.11
+  # nbstripout over nbdev-clean: nbdev 3.3.11 fails to start without IPython
+  # (CI on Python 3.14), and nbdev >=3.3.37 pulls a Rust-only dependency
+  # (fastpylight) with no Windows wheel. Same change as ipa-stata-template#112.
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.2
     hooks:
-      - id: nbdev-clean
+      - id: nbstripout
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.2
